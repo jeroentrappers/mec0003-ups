@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mec0003-ups"
+version = "0.1.0"
+description = "Read status from UPSes behind a MEC0003 (USB 0001:0000) bridge"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Jeroen Trappers", email = "jeroen.trappers@gmail.com" }]
+requires-python = ">=3.8"
+dependencies = ["pyusb>=1.0"]
+
+[project.scripts]
+mec0003-ups = "mec0003_ups.cli:main"
+
+[tool.setuptools]
+packages = ["mec0003_ups"]

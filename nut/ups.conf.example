@@ -1,0 +1,21 @@
+# /etc/nut/ups.conf section for a UPS behind a MEC0003 bridge (USB 0001:0000)
+[ups]
+	driver = nutdrv_qx
+	port = auto
+	vendorid = 0001
+	productid = 0000
+	subdriver = krauler
+	protocol = megatec
+	# one GET_DESCRIPTOR request per query instead of two
+	langid_fix = 0x0409
+	novendor
+	noscanlangid
+	pollinterval = 5
+	# 2 x 12 V battery pack; used to estimate battery.charge
+	default.battery.voltage.low = 21.0
+	default.battery.voltage.high = 26.0
+	# the F (rating) query returns zeros on this model
+	override.battery.voltage.nominal = 24
+	override.input.voltage.nominal = 230
+	override.input.frequency.nominal = 50
+	desc = "Energenie 1200VA AVR"
