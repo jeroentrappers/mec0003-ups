@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "jeroen.trappers@gmail.com",
+                "Name": "Jeroen Trappers"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Shows battery, load, voltages and status of a UPS monitored by NUT",
+        "Icon": "battery-ups",
+        "Id": "mec0003ups.upsmonitor",
+        "License": "MIT",
+        "Name": "UPS Monitor",
+        "Version": "0.1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

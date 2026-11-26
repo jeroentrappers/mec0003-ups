@@ -8,6 +8,7 @@ Contents:
 
 - a small Python reader (`mec0003-ups`) for status, JSON and NUT-style output
 - a NUT setup (`nut/`) that makes the stock `nutdrv_qx` driver work reliably
+- a KDE Plasma 6 widget (`plasmoid/`) that visualizes the UPS
 - a description of the protocol (below)
 
 Tested with an Energenie 1200VA AVR, bridge firmware string `V3.8`, NUT 2.8.1,
@@ -116,6 +117,22 @@ upsc ups
 
 The drop-in goes on the `nut-driver@.service` template because
 `nut-driver-enumerator` rewrites the per-instance drop-in directory.
+
+## KDE Plasma widget
+
+`plasmoid/` is a Plasma 6 widget that shows any NUT UPS: battery charge and
+load gauges, input/output voltage, frequency, temperature, a voltage history
+chart, and a status badge in the panel (green online, orange on battery, red
+low battery). It reads data with `upsc`, so it needs no extra permissions.
+
+```sh
+kpackagetool6 -t Plasma/Applet -i plasmoid     # install (-u to upgrade)
+```
+
+Then right-click the panel or desktop → *Add Widgets…* → **UPS Monitor**.
+The settings let you pick the UPS (`ups@localhost` by default), a display
+name, the refresh interval, what the panel shows, and the rated power in watts
+(to show the estimated load in W).
 
 ## License
 
